@@ -1,0 +1,17 @@
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component onsemi_1N5817G_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C898906", date="2026-12-03T12:46:14.672813+00:00", checksum="b9184bdbd1daa01270c9a588197683f9e9aa86b5e7787c139457adb02cf6f6c1">
+
+    trait is_atomic_part<manufacturer="onsemi", partnumber="1N5817G", footprint="DO-41_BD2.4-L4.7-P8.70-D0.9-RD.kicad_mod", symbol="1N5817G.kicad_sym", model="DO-41_D2.4-L4.7-P8.70.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C898906", manufacturer="onsemi", partno="1N5817G">
+    trait has_designator_prefix<prefix="D">
+
+    # pins
+    signal A ~ pin 2
+    signal C ~ pin 1

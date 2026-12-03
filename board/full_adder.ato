@@ -1,0 +1,156 @@
+"""
+1-bit full adder on a through-hole board, built from three 74HC logic chips.
+
+Gate for gate the same circuit as ../hdl/vhdl/full_adder.vhd and
+../hdl/verilog/full_adder.v. Net names match the HDL signals:
+
+    x1   = a xor b      U1 (74HC86) gate 1
+    s    = x1 xor cin   U1 (74HC86) gate 2
+    a1   = a and b      U2 (74HC08) gate 1
+    a2   = cin and x1   U2 (74HC08) gate 2
+    cout = a1 or a2     U3 (74HC32) gate 1
+
+Inputs:  3-way DIP switch (ON = 1), each line pulled to 0 by 10k.
+Outputs: green LEDs on S and COUT; red LEDs show A, B, CIN.
+Power:   5 V into the screw terminal (pin 1 = +5V, pin 2 = GND),
+         through a Schottky diode that protects against reversed wires.
+"""
+
+import has_net_name_suggestion
+
+from "parts/Texas_Instruments_SN74HC86N/Texas_Instruments_SN74HC86N.ato" import Texas_Instruments_SN74HC86N_package
+from "parts/Texas_Instruments_SN74HC08N/Texas_Instruments_SN74HC08N.ato" import Texas_Instruments_SN74HC08N_package
+from "parts/Texas_Instruments_SN74HC32N/Texas_Instruments_SN74HC32N.ato" import Texas_Instruments_SN74HC32N_package
+from "parts/C_K_BD03/C_K_BD03.ato" import C_K_BD03_package
+from "parts/Kingbright_WP7113ID/Kingbright_WP7113ID.ato" import Kingbright_WP7113ID_package
+from "parts/Kingbright_WP7113GD/Kingbright_WP7113GD.ato" import Kingbright_WP7113GD_package
+from "parts/YAGEO_CFR_25JB_52_1K/YAGEO_CFR_25JB_52_1K.ato" import YAGEO_CFR_25JB_52_1K_package
+from "parts/YAGEO_CFR_25JB_52_10K/YAGEO_CFR_25JB_52_10K.ato" import YAGEO_CFR_25JB_52_10K_package
+from "parts/KEMET_C320C104K5R5TA/KEMET_C320C104K5R5TA.ato" import KEMET_C320C104K5R5TA_package
+from "parts/TDK_FG28X5R1E106MRT06/TDK_FG28X5R1E106MRT06.ato" import TDK_FG28X5R1E106MRT06_package
+from "parts/onsemi_1N5817G/onsemi_1N5817G.ato" import onsemi_1N5817G_package
+from "parts/Phoenix_Contact_1935161/Phoenix_Contact_1935161.ato" import Phoenix_Contact_1935161_package
+
+
+module InputBit:
+    """One switch input: pulled to 0 by 10k, and shown on a red LED.
+    `line` goes to 1 when its switch connects it to vcc."""
+    signal line
+    signal vcc
+    signal gnd
+
+    pulldown = new YAGEO_CFR_25JB_52_10K_package    # 10k: holds line at 0 when switch is off
+    led_r = new YAGEO_CFR_25JB_52_1K_package        # 1k: ~3 mA through the LED at 5 V
+    led = new Kingbright_WP7113ID_package           # red 5 mm
+
+    line ~ pulldown.1; pulldown.2 ~ gnd
+    signal led_node    # between the resistor and the LED anode
+    line ~ led_r.1; led_r.2 ~ led_node; led_node ~ led.A; led.K ~ gnd
+
+
+module OutputBit:
+    """One logic output shown on a green LED."""
+    signal line
+    signal gnd
+
+    led_r = new YAGEO_CFR_25JB_52_1K_package        # 1k: ~3 mA, well inside 74HC's 5.2 mA
+    led = new Kingbright_WP7113GD_package           # green 5 mm
+
+    signal led_node    # between the resistor and the LED anode
+    line ~ led_r.1; led_r.2 ~ led_node; led_node ~ led.A; led.C ~ gnd
+
+
+module FullAdderBoard:
+    # ---- Nets (names match the HDL) ----------------------------------------
+    signal vcc
+    signal gnd
+    signal vin       # +5V straight from the terminal, before the diode
+    signal a
+    signal b
+    signal cin
+    signal x1
+    signal a1
+    signal a2
+    signal s
+    signal cout
+
+    # Force KiCad net names to match the HDL (otherwise atopile names nets after pins)
+    trait vcc has_net_name_suggestion<name="VCC", level="EXPECTED">
+    trait gnd has_net_name_suggestion<name="GND", level="EXPECTED">
+    trait vin has_net_name_suggestion<name="VIN", level="EXPECTED">
+    trait a has_net_name_suggestion<name="A", level="EXPECTED">
+    trait b has_net_name_suggestion<name="B", level="EXPECTED">
+    trait cin has_net_name_suggestion<name="CIN", level="EXPECTED">
+    trait x1 has_net_name_suggestion<name="X1", level="EXPECTED">
+    trait a1 has_net_name_suggestion<name="A1", level="EXPECTED">
+    trait a2 has_net_name_suggestion<name="A2", level="EXPECTED">
+    trait s has_net_name_suggestion<name="S", level="EXPECTED">
+    trait cout has_net_name_suggestion<name="COUT", level="EXPECTED">
+
+    # ---- Power ---------------------------------------------------------------
+    j_power = new Phoenix_Contact_1935161_package   # screw terminal: 1 = +5V, 2 = GND
+    d_rev = new onsemi_1N5817G_package              # Schottky: blocks reversed power
+    c_bulk = new TDK_FG28X5R1E106MRT06_package      # 10 uF bulk (non-polarized ceramic)
+
+    j_power.1 ~ vin
+    j_power.2 ~ gnd
+    vin ~ d_rev.A
+    d_rev.C ~ vcc
+    vcc ~ c_bulk.1; c_bulk.2 ~ gnd
+
+    # ---- Logic chips (each with a 100 nF decoupling cap next to it) ---------
+    u_xor = new Texas_Instruments_SN74HC86N_package  # U: 4x XOR
+    u_and = new Texas_Instruments_SN74HC08N_package  # U: 4x AND
+    u_or  = new Texas_Instruments_SN74HC32N_package  # U: 4x OR
+    c_xor = new KEMET_C320C104K5R5TA_package
+    c_and = new KEMET_C320C104K5R5TA_package
+    c_or  = new KEMET_C320C104K5R5TA_package
+
+    u_xor.VCC ~ vcc; u_xor.GND ~ gnd; c_xor.1 ~ vcc; c_xor.2 ~ gnd
+    u_and.VCC ~ vcc; u_and.GND ~ gnd; c_and.1 ~ vcc; c_and.2 ~ gnd
+    u_or.VCC  ~ vcc; u_or.GND  ~ gnd; c_or.1  ~ vcc; c_or.2  ~ gnd
+
+    # x1 = a xor b
+    u_xor.P1A ~ a;   u_xor.P1B ~ b;   u_xor.P1Y ~ x1
+    # s = x1 xor cin
+    u_xor.P2A ~ x1;  u_xor.P2B ~ cin; u_xor.P2Y ~ s
+    # a1 = a and b
+    u_and.P1A ~ a;   u_and.P1B ~ b;   u_and.P1Y ~ a1
+    # a2 = cin and x1
+    u_and.P2A ~ cin; u_and.P2B ~ x1;  u_and.P2Y ~ a2
+    # cout = a1 or a2
+    u_or.P1A ~ a1;   u_or.P1B ~ a2;   u_or.P1Y ~ cout
+
+    # Unused gates: CMOS inputs must never float, so tie them to GND.
+    # (Their outputs are simply left unconnected.)
+    u_xor.P3A ~ gnd; u_xor.P3B ~ gnd; u_xor.P4A ~ gnd; u_xor.P4B ~ gnd
+    u_and.P3A ~ gnd; u_and.P3B ~ gnd; u_and.P4A ~ gnd; u_and.P4B ~ gnd
+    u_or.P2A ~ gnd;  u_or.P2B ~ gnd
+    u_or.P3A ~ gnd;  u_or.P3B ~ gnd;  u_or.P4A ~ gnd;  u_or.P4B ~ gnd
+
+    # ---- Inputs: DIP switch positions 1/2/3 = A/B/CIN -----------------------
+    # Each switch joins pin n to pin 7-n; one side of every switch goes to vcc.
+    sw = new C_K_BD03_package
+    sw.6 ~ vcc; sw.1 ~ a
+    sw.5 ~ vcc; sw.2 ~ b
+    sw.4 ~ vcc; sw.3 ~ cin
+
+    in_a = new InputBit
+    in_b = new InputBit
+    in_cin = new InputBit
+    in_a.line ~ a;     in_a.vcc ~ vcc;   in_a.gnd ~ gnd
+    in_b.line ~ b;     in_b.vcc ~ vcc;   in_b.gnd ~ gnd
+    in_cin.line ~ cin; in_cin.vcc ~ vcc; in_cin.gnd ~ gnd
+
+    # ---- Outputs -------------------------------------------------------------
+    out_s = new OutputBit
+    out_cout = new OutputBit
+    out_s.line ~ s;       out_s.gnd ~ gnd
+    out_cout.line ~ cout; out_cout.gnd ~ gnd
+
+    # LED nodes get their own names so they never collide with A/B/... above
+    trait in_a.led_node has_net_name_suggestion<name="LED_A", level="EXPECTED">
+    trait in_b.led_node has_net_name_suggestion<name="LED_B", level="EXPECTED">
+    trait in_cin.led_node has_net_name_suggestion<name="LED_CIN", level="EXPECTED">
+    trait out_s.led_node has_net_name_suggestion<name="LED_S", level="EXPECTED">
+    trait out_cout.led_node has_net_name_suggestion<name="LED_COUT", level="EXPECTED">

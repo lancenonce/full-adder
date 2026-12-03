@@ -1,0 +1,29 @@
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component Texas_Instruments_SN74HC86N_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C2903", date="2026-12-03T12:44:25.735529+00:00", checksum="2c676bd5968cb8ad4c457e488756e1e041fee9d9c572a11e447b8ecc072a439c">
+
+    trait is_atomic_part<manufacturer="Texas Instruments", partnumber="SN74HC86N", footprint="DIP-14_L20.0-W7.6-P2.54-LS8.0-BL.kicad_mod", symbol="SN74HC86N.kicad_sym", model="DIP-14_L20.0-W6.7-H4.1-LS7.62-P2.54.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C2903", manufacturer="Texas Instruments", partno="SN74HC86N">
+    trait has_designator_prefix<prefix="U">
+
+    # pins
+    signal GND ~ pin 7
+    signal P1A ~ pin 1
+    signal P1B ~ pin 2
+    signal P1Y ~ pin 3
+    signal P2A ~ pin 4
+    signal P2B ~ pin 5
+    signal P2Y ~ pin 6
+    signal P3A ~ pin 9
+    signal P3B ~ pin 10
+    signal P3Y ~ pin 8
+    signal P4A ~ pin 12
+    signal P4B ~ pin 13
+    signal P4Y ~ pin 11
+    signal VCC ~ pin 14

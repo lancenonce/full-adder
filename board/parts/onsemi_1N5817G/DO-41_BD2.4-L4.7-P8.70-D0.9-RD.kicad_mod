@@ -1,0 +1,150 @@
+(footprint "onsemi_1N5817G:DO-41_BD2.4-L4.7-P8.70-D0.9-RD"
+	(version 20241229)
+	(generator "faebryk_convert")
+	(generator_version "v5")
+	(layer "F.Cu")
+	(tedit "5DC5F6A4")
+	(uuid "1ff17314-aff1-45f0-99bc-c67d9012040a")
+	(property "Reference" "REF**"
+		(at 0 -4)
+		(layer "F.SilkS")
+		(uuid "d9c013a2-9f63-4a00-b929-71e151a7771c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "DO-41_BD2.4-L4.7-P8.70-D0.9-RD"
+		(at 0 4)
+		(layer "F.Fab")
+		(uuid "0e608ed3-72da-4393-9601-52c4807f9e32")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_circle
+		(center -4.75 1.2)
+		(end -4.72 1.2)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(locked no)
+		(uuid "afe3970d-9e3f-4be4-a862-d7cc154477e7")
+	)
+	(fp_circle
+		(center 4.35 0)
+		(end 4.55 0)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(locked no)
+		(uuid "388218c4-64f6-44c7-9be2-a9434220285e")
+	)
+	(fp_circle
+		(center -4.35 0)
+		(end -4.15 0)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(locked no)
+		(uuid "7639b058-bf3d-45b6-8e54-e07475af9d7b")
+	)
+	(fp_line
+		(start -2.6 -1.4)
+		(end 2.6 -1.4)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "773737df-0806-4343-8ac1-3c2211ebd333")
+	)
+	(fp_line
+		(start 2.6 -1.4)
+		(end 2.6 1.4)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "adea4c68-988a-43b6-88b3-1e919efdf585")
+	)
+	(fp_line
+		(start -2.6 1.4)
+		(end 2.6 1.4)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "f906b1a2-13ab-4a74-9320-a3bef01056a9")
+	)
+	(fp_line
+		(start -2.6 -1.4)
+		(end -2.6 1.4)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "1d067a2d-18a8-41fa-a116-04c16cddb817")
+	)
+	(fp_line
+		(start -1.64 -1.4)
+		(end -1.64 1.4)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "856b1b57-0405-485d-aea0-f399d980337a")
+	)
+	(pad "1" thru_hole circle
+		(at -4.35 0 0)
+		(size 1.8 1.8)
+		(drill 0.999998)
+		(layers "*.Cu" "*.Mask")
+		(uuid "19871052-e501-4ab9-ad33-206d30d00cfc")
+	)
+	(pad "2" thru_hole circle
+		(at 4.35 0 0)
+		(size 1.8 1.8)
+		(drill 0.999998)
+		(layers "*.Cu" "*.Mask")
+		(uuid "a8110897-37ec-4158-9a69-13150e2ec8a1")
+	)
+	(model "${KIPRJMOD}/../../parts/onsemi_1N5817G/DO-41_D2.4-L4.7-P8.70.step"
+		(offset
+			(xyz 0 0 3.5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(embedded_fonts no)
+)

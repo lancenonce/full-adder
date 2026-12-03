@@ -1,0 +1,149 @@
+(footprint "Kingbright_WP7113ID:LED-TH_BD5.0-P2.54-FD"
+	(version 20241229)
+	(generator "faebryk_convert")
+	(generator_version "v5")
+	(layer "F.Cu")
+	(tedit "5DC5F6A4")
+	(uuid "776e4e25-c859-4945-b195-a125945768a6")
+	(property "Reference" "REF**"
+		(at 0 -4)
+		(layer "F.SilkS")
+		(uuid "c3a8716c-a634-4b4f-92a0-0b5bf4e4e266")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED-TH_BD5.0-P2.54-FD"
+		(at 0 4)
+		(layer "F.Fab")
+		(uuid "69faf18c-694c-496e-b4b9-36cd7b9e85fd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_circle
+		(center -2.91 2.91)
+		(end -2.88 2.91)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(locked no)
+		(uuid "b5ff3598-c958-47f4-aec5-3cd3ce8204ad")
+	)
+	(fp_circle
+		(center -1.27 0)
+		(end -1.15 0)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(locked no)
+		(uuid "b6b39d3b-f344-4798-9b15-71cd64dd95bb")
+	)
+	(fp_circle
+		(center 1.27 0)
+		(end 1.39 0)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(locked no)
+		(uuid "0f01b1e9-a5b3-487d-a7d3-af8e906fb7d9")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 2.54 0)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(locked no)
+		(uuid "ad145676-344d-4c50-96fd-8362887fbd60")
+	)
+	(fp_line
+		(start 2.54 1.9)
+		(end 2.54 -1.9)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "90af99b3-f654-4cb5-b125-07ee3869152f")
+	)
+	(fp_line
+		(start -1.22 -1.52)
+		(end -0.46 -1.52)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "787e56a6-3375-49d7-b4fe-bef1f0a7e20e")
+	)
+	(fp_line
+		(start -0.84 -1.14)
+		(end -0.84 -1.9)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "131157ee-1a1c-4be9-80df-dda182c82a8d")
+	)
+	(fp_arc
+		(start 2.54 -1.9)
+		(mid -3.1720022 -0.0015144)
+		(end 2.5381846 1.9024244)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(locked no)
+		(uuid "1a035533-6205-4fe5-ae39-7d90e959b2eb")
+	)
+	(pad "1" thru_hole circle
+		(at -1.27 0 0)
+		(size 1.6 1.6)
+		(drill 0.999998)
+		(layers "*.Cu" "*.Mask")
+		(uuid "0d2964b7-23a2-4748-8900-997c51baccc1")
+	)
+	(pad "2" thru_hole circle
+		(at 1.27 0 0)
+		(size 1.6 1.6)
+		(drill 0.999998)
+		(layers "*.Cu" "*.Mask")
+		(uuid "52f24254-340c-4443-8718-397497532622")
+	)
+	(model "${KIPRJMOD}/../../parts/Kingbright_WP7113ID/LED-TH_BD5.0-P2.54-RD_RED.step"
+		(offset
+			(xyz -0.22 -0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,14 @@
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+
+component Phoenix_Contact_1935161_package:
+    # Hand-edited: designator prefix changed to "J" (connector).
+
+    trait is_atomic_part<manufacturer="Phoenix Contact", partnumber="1935161", footprint="CONN-TH_2P-P5.00_1935161.kicad_mod", symbol="1935161.kicad_sym", model="CONN-TH_2P-P5.00_1935161.STEP">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C3819953", manufacturer="Phoenix Contact", partno="1935161">
+    trait has_designator_prefix<prefix="J">
+
+    # pins
+    pin 1
+    pin 2

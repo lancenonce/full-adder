@@ -1,0 +1,17 @@
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component YAGEO_CFR_25JB_52_10K_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C5618323", date="2026-12-03T12:45:51.133788+00:00", checksum="1bcb22cbb7f7d50138b025f4b06904e24694772526950af00c5e5ea45579682e">
+
+    trait is_atomic_part<manufacturer="YAGEO", partnumber="CFR-25JB-52-10K", footprint="RES-TH_BD2.4-L6.3-P10.30-D0.6.kicad_mod", symbol="CFR-25JB-52-10K.kicad_sym", model="RES-TH_BD2.4-L6.3-P10.30-D0.6.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C5618323", manufacturer="YAGEO", partno="CFR-25JB-52-10K">
+    trait has_designator_prefix<prefix="R">
+
+    # pins
+    pin 2
+    pin 1

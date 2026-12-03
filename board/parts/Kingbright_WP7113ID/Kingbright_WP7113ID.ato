@@ -1,0 +1,17 @@
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component Kingbright_WP7113ID_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C6926004", date="2026-12-03T12:45:24.951242+00:00", checksum="9326054df7c50a4f88d3f48fc8fdc0abd40bd0ab86c0d8b93b6e58c0cfe3bda0">
+
+    trait is_atomic_part<manufacturer="Kingbright", partnumber="WP7113ID", footprint="LED-TH_BD5.0-P2.54-FD.kicad_mod", symbol="WP7113ID.kicad_sym", model="LED-TH_BD5.0-P2.54-RD_RED.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C6926004", manufacturer="Kingbright", partno="WP7113ID">
+    trait has_designator_prefix<prefix="LED">
+
+    # pins
+    signal A ~ pin 1
+    signal K ~ pin 2

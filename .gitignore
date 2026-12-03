@@ -1,0 +1,16 @@
+# HDL simulation outputs
+*.o
+*.cf
+*.ghw
+*.vcd
+*.vvp
+hdl/build/
+
+# atopile / KiCad
+board/build/
+board/.ato/
+board/**/*-backups/
+board/**/fp-info-cache
+board/**/*.kicad_prl
+.venv/
+.DS_Store

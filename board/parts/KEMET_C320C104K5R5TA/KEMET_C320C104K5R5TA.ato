@@ -1,0 +1,17 @@
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component KEMET_C320C104K5R5TA_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C600221", date="2026-12-03T12:45:59.293979+00:00", checksum="21e964ad9040b504b09f7528eb11f852d97091a51fb3b1aff62f25b1dfd11b59">
+
+    trait is_atomic_part<manufacturer="KEMET", partnumber="C320C104K5R5TA", footprint="CAP-TH_L5.1-W3.2-P2.54-D0.5.kicad_mod", symbol="C320C104K5R5TA.kicad_sym", model="CAP-TH_L5.1-W3.2-P2.54-D0.5.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C600221", manufacturer="KEMET", partno="C320C104K5R5TA">
+    trait has_designator_prefix<prefix="C">
+
+    # pins
+    pin 1
+    pin 2

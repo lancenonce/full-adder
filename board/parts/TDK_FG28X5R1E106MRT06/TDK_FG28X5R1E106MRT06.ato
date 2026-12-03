@@ -1,0 +1,14 @@
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+
+component TDK_FG28X5R1E106MRT06_package:
+    # Hand-edited: designator prefix changed to "C" (capacitor).
+
+    trait is_atomic_part<manufacturer="TDK", partnumber="FG28X5R1E106MRT06", footprint="RCL-TH_L4.0-W2.5-LS5.0.kicad_mod", symbol="FG28X5R1E106MRT06.kicad_sym">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C1620216", manufacturer="TDK", partno="FG28X5R1E106MRT06">
+    trait has_designator_prefix<prefix="C">
+
+    # pins
+    pin 1
+    pin 2
