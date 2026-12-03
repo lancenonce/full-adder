@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="652" height="494" font-family="Menlo, monospace" font-size="13">
+<rect width="100%" height="100%" fill="white"/>
+<text x="110" y="28" font-size="16" font-weight="bold">Verilog (Icarus): full adder, all 8 input cases</text>
+<rect x="110" y="56" width="64" height="354" fill="#f3f4f6"/>
+<text x="142.0" y="50" text-anchor="middle" fill="#6b7280">=0</text>
+<text x="206.0" y="50" text-anchor="middle" fill="#6b7280">=1</text>
+<rect x="238" y="56" width="64" height="354" fill="#f3f4f6"/>
+<text x="270.0" y="50" text-anchor="middle" fill="#6b7280">=1</text>
+<text x="334.0" y="50" text-anchor="middle" fill="#6b7280">=2</text>
+<rect x="366" y="56" width="64" height="354" fill="#f3f4f6"/>
+<text x="398.0" y="50" text-anchor="middle" fill="#6b7280">=1</text>
+<text x="462.0" y="50" text-anchor="middle" fill="#6b7280">=2</text>
+<rect x="494" y="56" width="64" height="354" fill="#f3f4f6"/>
+<text x="526.0" y="50" text-anchor="middle" fill="#6b7280">=2</text>
+<text x="590.0" y="50" text-anchor="middle" fill="#6b7280">=3</text>
+<text x="98" y="90" text-anchor="end" fill="#2563eb">a</text>
+<text x="142.0" y="89" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="206.0" y="89" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="270.0" y="89" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="334.0" y="89" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="398.0" y="89" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="462.0" y="89" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="526.0" y="89" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="590.0" y="89" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<polyline points="110,94 174,94 238,94 302,94 366,94 366,74 430,74 494,74 558,74 622,74" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="98" y="124" text-anchor="end" fill="#2563eb">b</text>
+<text x="142.0" y="123" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="206.0" y="123" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="270.0" y="123" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="334.0" y="123" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="398.0" y="123" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="462.0" y="123" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="526.0" y="123" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="590.0" y="123" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<polyline points="110,128 174,128 238,128 238,108 302,108 366,108 366,128 430,128 494,128 494,108 558,108 622,108" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="98" y="158" text-anchor="end" fill="#2563eb">cin</text>
+<text x="142.0" y="157" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="206.0" y="157" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="270.0" y="157" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="334.0" y="157" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="398.0" y="157" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="462.0" y="157" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="526.0" y="157" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="590.0" y="157" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<polyline points="110,162 174,162 174,142 238,142 238,162 302,162 302,142 366,142 366,162 430,162 430,142 494,142 494,162 558,162 558,142 622,142" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="98" y="226" text-anchor="end" fill="#7c3aed">x1</text>
+<text x="142.0" y="225" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="206.0" y="225" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="270.0" y="225" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="334.0" y="225" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="398.0" y="225" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="462.0" y="225" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="526.0" y="225" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="590.0" y="225" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<polyline points="110,230 174,230 238,230 238,210 302,210 366,210 430,210 494,210 494,230 558,230 622,230" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="98" y="260" text-anchor="end" fill="#7c3aed">a1</text>
+<text x="142.0" y="259" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="206.0" y="259" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="270.0" y="259" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="334.0" y="259" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="398.0" y="259" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="462.0" y="259" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="526.0" y="259" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="590.0" y="259" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<polyline points="110,264 174,264 238,264 302,264 366,264 430,264 494,264 494,244 558,244 622,244" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="98" y="294" text-anchor="end" fill="#7c3aed">a2</text>
+<text x="142.0" y="293" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="206.0" y="293" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="270.0" y="293" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="334.0" y="293" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="398.0" y="293" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="462.0" y="293" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="526.0" y="293" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="590.0" y="293" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<polyline points="110,298 174,298 238,298 302,298 302,278 366,278 366,298 430,298 430,278 494,278 494,298 558,298 622,298" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="98" y="362" text-anchor="end" fill="#059669">s</text>
+<text x="142.0" y="361" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="206.0" y="361" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="270.0" y="361" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="334.0" y="361" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="398.0" y="361" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="462.0" y="361" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="526.0" y="361" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="590.0" y="361" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<polyline points="110,366 174,366 174,346 238,346 302,346 302,366 366,366 366,346 430,346 430,366 494,366 558,366 558,346 622,346" fill="none" stroke="#059669" stroke-width="2"/>
+<text x="98" y="396" text-anchor="end" fill="#059669">cout</text>
+<text x="142.0" y="395" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="206.0" y="395" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="270.0" y="395" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="334.0" y="395" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="398.0" y="395" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>
+<text x="462.0" y="395" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="526.0" y="395" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<text x="590.0" y="395" text-anchor="middle" font-size="11" fill="#9ca3af">1</text>
+<polyline points="110,400 174,400 238,400 302,400 302,380 366,380 366,400 430,400 430,380 494,380 558,380 622,380" fill="none" stroke="#059669" stroke-width="2"/>
+<line x1="110" y1="418" x2="622" y2="418" stroke="#9ca3af"/>
+<line x1="110" y1="418" x2="110" y2="423" stroke="#9ca3af"/>
+<text x="110" y="438" text-anchor="middle" fill="#6b7280" font-size="11">0 ns</text>
+<line x1="174" y1="418" x2="174" y2="423" stroke="#9ca3af"/>
+<text x="174" y="438" text-anchor="middle" fill="#6b7280" font-size="11">10 ns</text>
+<line x1="238" y1="418" x2="238" y2="423" stroke="#9ca3af"/>
+<text x="238" y="438" text-anchor="middle" fill="#6b7280" font-size="11">20 ns</text>
+<line x1="302" y1="418" x2="302" y2="423" stroke="#9ca3af"/>
+<text x="302" y="438" text-anchor="middle" fill="#6b7280" font-size="11">30 ns</text>
+<line x1="366" y1="418" x2="366" y2="423" stroke="#9ca3af"/>
+<text x="366" y="438" text-anchor="middle" fill="#6b7280" font-size="11">40 ns</text>
+<line x1="430" y1="418" x2="430" y2="423" stroke="#9ca3af"/>
+<text x="430" y="438" text-anchor="middle" fill="#6b7280" font-size="11">50 ns</text>
+<line x1="494" y1="418" x2="494" y2="423" stroke="#9ca3af"/>
+<text x="494" y="438" text-anchor="middle" fill="#6b7280" font-size="11">60 ns</text>
+<line x1="558" y1="418" x2="558" y2="423" stroke="#9ca3af"/>
+<text x="558" y="438" text-anchor="middle" fill="#6b7280" font-size="11">70 ns</text>
+<line x1="622" y1="418" x2="622" y2="423" stroke="#9ca3af"/>
+<text x="622" y="438" text-anchor="middle" fill="#6b7280" font-size="11">80 ns</text>
+<text x="110" y="468" fill="#6b7280" font-size="11">Each column is one input case; "=n" is a+b+cin.</text>
+<text x="110" y="484" fill="#6b7280" font-size="11">Check: s is the 1s bit and cout the 2s bit of that sum.</text>
+</svg>

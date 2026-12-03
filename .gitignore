@@ -14,3 +14,5 @@ board/**/fp-info-cache
 board/**/*.kicad_prl
 .venv/
 .DS_Store
+board/**/.history/
+board/**/~*.lck

@@ -57,12 +57,56 @@ uses it instead.
 
 ```sh
 make -C hdl sim       # both testbenches → "PASS: all 8 cases" twice
-make -C hdl wave      # open the Verilog waveform (WAVE=vhdl for the VHDL one)
 ```
 
-For a waveform viewer, use `brew install --cask surfer` (or gtkwave). Add `a`, `b`,
-`cin`, `s`, `cout` (and the internal `x1`, `a1`, `a2`) to the view. You'll see
-the inputs count 000 → 111 every 10 ns and the outputs follow the table.
+### See the waveform as a picture
+
+```sh
+make -C hdl pictures  # simulate, then draw hdl/build/waveform_verilog.svg and waveform_vhdl.svg
+open -a Safari hdl/build/waveform_verilog.svg hdl/build/waveform_vhdl.svg
+```
+
+![Full adder waveform: all 8 input cases](docs/waveform.svg)
+
+How to read it:
+
+- **Blue (`a`, `b`, `cin`)** are the inputs. The testbench steps them through
+  000 → 111, one case every 10 ns. The `=n` above each column is `a + b + cin`.
+- **Purple (`x1`, `a1`, `a2`)** are the internal gate outputs. On the board these
+  are U3 pin 3, U1 pin 3 and U1 pin 6, which you can probe with a multimeter.
+- **Green (`s`, `cout`)** are the outputs. In every column, `cout` is the 2s bit
+  and `s` the 1s bit of the sum. For example, the last column is 1 + 1 + 1 = 3 → `cout`=1, `s`=1.
+
+The VHDL and Verilog pictures come out identical, which shows that the two
+languages describe the same circuit. The drawing script is `hdl/wave_to_svg.py`. It
+has no dependencies and reads the `.vcd` file either simulator writes. The image
+above is a copy kept in `docs/` so it shows on GitHub. Refresh it with
+`cp hdl/build/waveform_verilog.svg docs/waveform.svg`.
+
+### Explore it interactively in Surfer
+
+[Surfer](https://surfer-project.org/) is a waveform viewer: you can zoom, place
+cursors, and choose which signals to show.
+
+```sh
+brew install surfer           # once
+make -C hdl sim               # the simulation writes the waveform files
+make -C hdl wave              # open the Verilog run (hdl/build/full_adder.vcd)
+make -C hdl wave WAVE=vhdl    # open the VHDL run (hdl/build/full_adder.ghw)
+```
+
+`make wave` starts Surfer with `hdl/full_adder.surfer`, a short command file that
+adds all eight signals in order (inputs, then internal gates, then outputs) and
+zooms to fit. You land on the same view as the picture above, but live:
+
+- **Read one row of the truth table:** click on the waveform to place a cursor.
+  Each signal's value at that moment shows next to its name.
+- **Zoom:** press `+` / `-` to zoom in and out, and **Shift+F** to fit everything
+  again. **Space** opens Surfer's command bar (`zoom_fit`, `variable_add ...`, and so on).
+- **Add or remove signals:** the hierarchy on the left lists every signal. The
+  testbench's are under `full_adder_tb`, and the adder's internal wires are under
+  `full_adder_tb` → `dut` (the "device under test").
+- **Open a file by hand:** `surfer -c hdl/full_adder.surfer hdl/build/full_adder.vcd`.
 
 ## 2. Build the board netlist
 

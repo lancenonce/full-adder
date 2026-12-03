@@ -1,0 +1,11 @@
+# Surfer startup commands: show every full-adder signal and fit the view.
+# Used by `make wave` (surfer -c full_adder.surfer <file>).
+variable_add full_adder_tb.a
+variable_add full_adder_tb.b
+variable_add full_adder_tb.cin
+variable_add full_adder_tb.dut.x1
+variable_add full_adder_tb.dut.a1
+variable_add full_adder_tb.dut.a2
+variable_add full_adder_tb.s
+variable_add full_adder_tb.cout
+zoom_fit
