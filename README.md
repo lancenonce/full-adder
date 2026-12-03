@@ -92,8 +92,17 @@ in KiCad, and atopile keeps your layout on later builds.
 
 Install KiCad: `brew install --cask kicad`. It asks for your password.
 
+> The parts are already placed (by `board/place_parts.py`), with the board outline,
+> silkscreen labels and a GND copper pour on the bottom layer. What's left is routing.
+>
+> **KiCad 10 vs atopile:** KiCad 10 saves a newer file format than atopile 0.15.9
+> (built for KiCad 9) can read, so after saving in KiCad 10, `ato build` fails on
+> "Loading PCB". The circuit is finished, so that's fine. To change the circuit
+> later, delete the `.kicad_pcb`, run `ato build`, then re-run `place_parts.py` (see
+> its header) and re-route.
+
 1. Open `board/layouts/default/default.kicad_pcb` in KiCad's **PCB Editor**.
-2. **Board outline:** on the `Edge.Cuts` layer, draw a rectangle of about 70 × 50 mm.
+2. **Board outline:** already drawn (95 × 72 mm on `Edge.Cuts`).
 3. **Place parts.** Group them by function:
    - J1 (power terminal), D1 and C2 (10 µF) along one edge.
    - SW1 and the three red input LEDs (LED1–3 with R1–R6) on the left.
